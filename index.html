@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="en ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduFun Galaxy – 8th Std Learning Game</title>
+<audio id="backgroundMusic" loop muted style="display: none;">
+  <source src="https://cdn.pixabay.com/audio/2025/12/28/audio_ff45db1db1.mp3" type="audio/mpeg">
+</audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
+<style>
+/* GLOBAL STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  transition: background 2s ease;
+  position: relative;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* WINTER EMOJI FLOW */
+.emoji-flow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.flowing-emoji {
+  position: absolute;
+  font-size: 2rem;
+  animation: flowAcross linear infinite;
+  opacity: 0.8;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes flowAcross {
+  0% {
+    transform: translateY(-100px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0.3;
+  }
+}
+
+/* SETTLED EMOJIS AT BOTTOM */
+.settled-emoji {
+  position: relative;
+  font-size: 2.5rem;
+  opacity: 0.9;
+  animation: gentleSway 3s ease-in-out infinite;
+  flex: 1;
+  text-align: center;
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* SLIDESHOW INDICATORS */
+.slideshow-indicator {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.slide-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  pointer-events: auto;
+}
+
+.slide-dot.active {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.slide-dot:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.1);
+}
+
+/* SEASON BACKGROUNDS WITH ANIMATION */
+@keyframes backgroundLoop {
+  0% { background-position: 0% 0%; }
+  25% { background-position: 100% 100%; }
+  50% { background-position: 0% 100%; }
+  75% { background-position: 100% 0%; }
+  100% { background-position: 0% 0%; }
+}
+
+.spring-bg {
+  background: url(https://images.pexels.com/photos/31358794/pexels-photo-31358794.jpeg);
+  background-size: 110% 110%;
+  background-attachment: fixed;
+  animation: backgroundLoop 20s ease-in-out infinite;
+}
+
+.summer-bg {
+  background: url(https://images.pexels.com/photos/1209611/pexels-photo-1209611.jpeg);
+  background-size: 110% 110%;
+  background-attachment: fixed;
+  animation: backgroundLoop 20s ease-in-out infinite;
+}
+
+.monsoon-bg {
+  background:url(https://images.pexels.com/photos/32766944/pexels-photo-32766944.jpeg);
+  background-size: 110% 110%;
+  background-attachment: fixed;
+  animation: backgroundLoop 20s ease-in-out infinite;
+}
+
+.autumn-bg {
+  background: url(https://images.pexels.com/photos/19061898/pexels-photo-19061898.jpeg);
+  background-size: 110% 110%;
+  background-attachment: fixed;
+  animation: backgroundLoop 20s ease-in-out infinite;
+}
+
+.winter-bg {
+  background: url(https://images.pexels.com/photos/13724669/pexels-photo-13724669.jpeg);
+  background-size: 110% 110%;
+  background-attachment: fixed;
+  animation: backgroundLoop 20s ease-in-out infinite;
+}
+
+/* UTILITY CLASSES */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.flex-center { display: flex; justify-content: center; align-items: center; }
+
+/* HEADER & TITLE */
+h1 {
+  font-size: 2.8rem;
+  margin: 30px 0;
+  text-align: center;
+  background: linear-gradient(135deg, #ff9a00, #ff3cac, #4facfe, #00f2fe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin: 20px 0;
+  color: #4facfe;
+  text-align: center;
+}
+
+/* SECTION STYLES */
+.section {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: 30px;
+  margin: 20px auto;
+  max-width: 900px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+.section:hover {
+  transform: translateY(-5px);
+}
+
+/* Season borders */
+.spring-section { border-top: 6px solid #4CAF50; }
+.summer-section { border-top: 6px solid #FF9800; }
+.monsoon-section { border-top: 6px solid #2196F3; }
+.autumn-section { border-top: 6px solid #FF5722; }
+.winter-section { border-top: 6px solid #03A9F4; }
+
+/* BUTTONS */
+button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  transition: all 0.3s ease;
+  margin: 8px;
+  min-width: 160px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Special buttons */
+.continue-btn {
+  background: linear-gradient(135deg, #43e97b, #38f9d7) !important;
+  margin-top: 20px;
+  font-size: 18px;
+  padding: 15px 30px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* LOCKED STATE */
+.locked {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #666, #999) !important;
+}
+
+/* SUBJECT SELECTION */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.subject {
+  height: 160px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.subject::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(244, 94, 94, 0.1), rgba(255,255,255,0.05));
+  z-index: 1;
+}
+
+.subject .icon {
+  font-size: 52px;
+  z-index: 2;
+}
+
+.subject span {
+  z-index: 2;
+}
+
+.subject:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* Subject colors */
+.maths { background: linear-gradient(135deg, rgba(255, 154, 0, 0.3), rgba(255, 251, 0, 0.3)); }
+.science { background: linear-gradient(135deg, rgba(122, 238, 244, 0.448), rgba(79, 105, 254, 0.53)); }
+.english { background: linear-gradient(135deg, rgba(248, 87, 166, 0.3), rgba(255, 88, 88, 0.3)); }
+.social { background: linear-gradient(135deg, rgba(67, 233, 123, 0.3), rgba(56, 249, 214, 0.979)); }
+.tamil { background: linear-gradient(135deg, rgba(229, 69, 117, 0.83), rgba(254, 225, 64, 0.3)); }
+
+/* LEVEL SELECTION */
+.level-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.level-btn {
+  min-width: 180px;
+  padding: 18px;
+  font-size: 18px;
+}
+
+/* PROGRESS BAR */
+.progress-container {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  margin: 25px 0;
+  overflow: hidden;
+  height: 12px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4facfe, #00f2fe, #ff9a00);
+  border-radius: 10px;
+  width: 0%;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* QUIZ SECTION */
+#timer {
+  font-size: 20px;
+  text-align: center;
+  margin: 15px 0;
+  font-weight: bold;
+  color: #ff9a00;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #ff9a00;
+  display: inline-block;
+  min-width: 120px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+#question {
+  font-size: 22px;
+  margin: 25px 0;
+  line-height: 1.6;
+  text-align: center;
+  background: rgba(33, 214, 227, 0.871);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.options button {
+  width: 100%;
+  margin: 5px 0;
+  text-align: left;
+  padding: 16px 20px;
+  font-size: 17px;
+  border-radius: 12px;
+  background: rgba(76, 84, 238, 0.833);
+  border: 2px solid transparent;
+}
+
+.options button:hover {
+  background: rgba(10, 34, 132, 0.908);
+  border-color: #4facfe;
+}
+
+.correct {
+  background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+  color: rgb(7, 233, 195);
+  border-color: #27ae60 !important;
+}
+
+.incorrect {
+  background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+  color: white;
+  border-color: #c0392b !important;
+}
+
+/* MINI GAME CONTAINER */
+.game-container {
+  height: 500px;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #4facfe;
+  margin: 20px auto;
+}
+
+/* SCIENCE GAME */
+.science-game {
+  background: linear-gradient(180deg, #0c2461 0%, #1e3799 50%, #4a69bd 100%);
+}
+
+/* SOCIAL GAME */
+.social-game {
+  background: linear-gradient(180deg, #2d5a27 0%, #4CAF50 50%, #81C784 100%);
+}
+
+/* TAMIL GAME */
+.tamil-game {
+  background: linear-gradient(180deg, #7b1fa2 0%, #9C27B0 50%, #BA68C8 100%);
+}
+
+.game-instruction {
+  font-size: 18px;
+  text-align: center;
+  margin: 15px 0;
+  color: #4facfe;
+  font-weight: bold;
+}
+
+/* COMMON GAME ELEMENTS */
+.game-element {
+  position: absolute;
+  cursor: pointer;
+  animation: float 2s infinite alternate ease-in-out;
+  z-index: 10;
+  user-select: none;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-20px) rotate(10deg); }
+}
+
+.particle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 24px;
+  font-weight: bold;
+  animation: particleFloat 1s forwards ease-out;
+  z-index: 100;
+  text-shadow: 0 0 10px white;
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-60px) scale(1.8); opacity: 0; }
+}
+
+/* SPECIFIC GAME STYLES */
+/* Maths - Number Game */
+.number-bubble {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ff9a00, #ff3cac);
+  border: 3px solid white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* English - Word Game */
+.word-tile {
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  border: 2px solid white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* SCIENCE - ROCKET LAUNCH GAME */
+.rocket {
+  font-size: 50px;
+  color: #ff9a00;
+  text-shadow: 0 0 10px #ff9a00;
+  transition: all 0.5s ease;
+}
+
+.fuel-cell {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00f2fe, #4facfe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+.launch-pad {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 20px;
+  background: #666;
+  border-radius: 5px;
+}
+
+/* SOCIAL - FLAG MATCH GAME */
+.flag-card {
+  width: 100px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  cursor: pointer;
+  position: relative;
+}
+
+.flag-emoji {
+  font-size: 40px;
+  text-align: center;
+  line-height: 70px;
+}
+
+.country-name {
+  position: absolute;
+  bottom: -25px;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 3px;
+  font-size: 12px;
+  text-align: center;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.flag-card:hover .country-name {
+  opacity: 1;
+}
+
+/* TAMIL - POETRY MATCH GAME */
+.poetry-line {
+  position: absolute;
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #ff9a00, #ff3cac);
+  border-radius: 15px;
+  font-size: 18px;
+  color: white;
+  text-align: center;
+  border: 2px solid white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  cursor: pointer;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.poetry-author {
+  position: absolute;
+  bottom: -30px;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 5px;
+  font-size: 14px;
+  text-align: center;
+  border-radius: 5px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.poetry-line:hover .poetry-author {
+  opacity: 1;
+}
+
+/* GAME CONTROLS */
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* SCORE & SEASON INDICATORS */
+.score-display {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, rgba(79, 172, 254, 0.9), rgba(0, 242, 254, 0.9));
+  padding: 12px 24px;
+  border-radius: 15px;
+  font-weight: bold;
+  z-index: 1000;
+  border: 2px solid white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  font-size: 18px;
+}
+
+.season-indicator {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 12px 24px;
+  border-radius: 15px;
+  font-weight: bold;
+  z-index: 1000;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.season-icon {
+  font-size: 24px;
+  animation: seasonPulse 3s infinite alternate;
+}
+
+@keyframes seasonPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.2); }
+}
+
+/* COMPLETION SECTION */
+#completionMessage {
+  font-size: 20px;
+  text-align: center;
+  margin: 25px 0;
+  color: #ff9a00;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+ 
+  .section {
+    padding: 20px;
+    margin: 15px;
+    border-radius: 20px;
+  }
+ 
+  .subject-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+ 
+  .subject {
+    height: 130px;
+    font-size: 1rem;
+  }
+ 
+  .subject .icon {
+    font-size: 40px;
+  }
+ 
+  .level-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+ 
+  .level-btn {
+    width: 90%;
+  }
+ 
+  .score-display,
+  .season-indicator {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 15px auto;
+    width: 90%;
+    text-align: center;
+  }
+ 
+  .game-container {
+    height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+ 
+  button {
+    min-width: 140px;
+    padding: 12px 18px;
+  }
+ 
+  .game-container {
+    height: 350px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Season Indicator -->
+<div class="season-indicator" id="seasonIndicator">
+  <div class="season-icon" id="seasonIcon">🌸</div>
+  <span id="seasonText">Spring Season</span>
+</div>
+
+<!-- Score Display -->
+<div class="score-display">
+  🏆 Score: <span id="currentScore">0</span>
+</div>
+
+<h1>🚀 EduFun Galaxy – 8th Standard</h1>
+
+<!-- SUBJECT SELECTION -->
+<div id="subjectSection" class="section spring-section">
+  <h2>Select Subject</h2>
+  <div class="subject-grid">
+    <div class="subject maths" data-subject="Maths">
+      <div class="icon">🧮</div>
+      <span>Maths</span>
+    </div>
+    <div class="subject science" data-subject="Science">
+      <div class="icon">🧪</div>
+      <span>Science</span>
+    </div>
+    <div class="subject english" data-subject="English">
+      <div class="icon">📖</div>
+      <span>English</span>
+    </div>
+    <div class="subject social" data-subject="Social">
+      <div class="icon">🌍</div>
+      <span>Social</span>
+    </div>
+    <div class="subject tamil" data-subject="Tamil">
+      <div class="icon">📜</div>
+      <span>Tamil</span>
+    </div>
+  </div>
+</div>
+
+<!-- PDF UPLOAD SECTION -->
+<div id="pdfUploadSection" class="section hidden spring-section">
+  <h2>📚 Upload PDF for Auto-Generated Questions</h2>
+  <div style="text-align: center; margin: 20px 0;">
+    <input type="file" id="pdfUpload" accept=".pdf" style="margin: 10px; padding: 10px; border: 2px dashed #4facfe; border-radius: 8px; width: 80%; cursor: pointer;">
+    <button onclick="uploadPDF()" style="margin: 10px; padding: 10px 20px; background: #4facfe; color: rgb(141, 241, 10); border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">Process PDF</button>
+  </div>
+  <div id="pdfStatus" style="text-align: center; margin: 10px; color: #4facfe;"></div>
+  <div id="generatedQuestions" style="max-height: 300px; overflow-y: auto; margin-top: 20px;"></div>
+  <button onclick="backToSubjects()" style="margin-top: 20px; padding: 10px 20px; background: #ff6b6b; color: rgb(235, 58, 58); border: none; border-radius: 8px; cursor: pointer;">Back to Subjects</button>
+</div>
+
+<!-- LEVEL SELECTION -->
+<div id="levelSection" class="section hidden spring-section">
+  <h2 id="levelSelectionTitle">Select Level</h2>
+  <div class="level-buttons">
+    <button class="level-btn" data-level="easy" id="easyLevelBtn">⭐ Explorer (Easy)</button>
+    <button class="level-btn" data-level="medium" id="mediumLevelBtn">⭐⭐ Adventure (Medium)</button>
+    <button class="level-btn" data-level="hard" id="hardLevelBtn">⭐⭐⭐ Champion (Hard)</button>
+  </div>
+  <div class="level-progress" id="levelProgressInfo"></div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div id="progressSection" class="section hidden spring-section">
+  <h2 id="levelTitle"></h2>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <p id="questionCount" class="text-center"></p>
+</div>
+
+<!-- QUIZ SECTION -->
+<div id="quizSection" class="section hidden spring-section">
+  <h2 id="quizTitle"></h2>
+  <div id="timer">⏱ 15s</div>
+  <p id="question"></p>
+  <div class="options" id="optionsContainer"></div>
+</div>
+
+<!-- MINI GAME SECTION -->
+<div id="gameSection" class="section hidden spring-section">
+  <h2 id="gameTitle">🎮 Subject Mini Game</h2>
+  <p class="game-instruction" id="gameInstruction"></p>
+  <div id="gameArea" class="game-container"></div>
+  <div class="game-controls">
+    <button id="hintBtn" onclick="giveHint()">💡 Hint</button>
+    <button onclick="continueToNext()" class="continue-btn" id="continueBtn" disabled>Continue →</button>
+  </div>
+</div>
+
+<!-- LEVEL COMPLETION -->
+<div id="completionSection" class="section hidden spring-section">
+  <h2 id="completionTitle">🎉 Level Completed!</h2>
+  <p id="completionMessage"></p>
+  <div class="level-buttons">
+    <button onclick="playAgain()">🔄 Play Again</button>
+    <button onclick="backToSubjects()">📚 Back to Subjects</button>
+    <button onclick="continueToNextLevel()" id="nextLevelBtn">➡️ Next Level</button>
+  </div>
+</div>
+
+<script>
+// ==================== GAME INITIALIZATION ====================
+let player = JSON.parse(localStorage.getItem('eduFun8')) || {
+  score: 0,
+  levelProgress: {
+    Maths: { easy: false, medium: false, hard: false },
+    Science: { easy: false, medium: false, hard: false },
+    English: { easy: false, medium: false, hard: false },
+    Social: { easy: false, medium: false, hard: false },
+    Tamil: { easy: false, medium: false, hard: false }
+  }
+};
+
+function savePlayerData() {
+  localStorage.setItem('eduFun8', JSON.stringify(player));
+}
+
+// ==================== SEASON THEME ====================
+function getCurrentSeason() {
+  const month = new Date().getMonth() + 1;
+  if (month === 12 || month === 1) return { name: "Winter", emoji: "❄️", color: "#03A9F4" };
+  if (month >= 2 && month <= 3) return { name: "Spring", emoji: "🌸", color: "#4CAF50" };
+  if (month >= 4 && month <= 5) return { name: "Summer", emoji: "☀️", color: "#FF9800" };
+  if (month >= 6 && month <= 9) return { name: "Monsoon", emoji: "🌧️", color: "#2196F3" };
+  if (month >= 10 && month <= 11) return { name: "Autumn", emoji: "🍂", color: "#FF5722" };
+  return { name: "Spring", emoji: "🌸", color: "#4CAF50" };
+}
+
+const currentSeason = getCurrentSeason();
+
+// Apply season theme
+function applySeasonTheme() {
+  document.getElementById('seasonIcon').textContent = currentSeason.emoji;
+  document.getElementById('seasonText').textContent = `${currentSeason.name} Season`;
+ 
+  // Remove all season classes
+  document.body.classList.remove('spring-bg', 'summer-bg', 'monsoon-bg', 'autumn-bg', 'winter-bg');
+ 
+  // Add current season class
+  document.body.classList.add(`${currentSeason.name.toLowerCase()}-bg`);
+ 
+  // Update all sections to have season border
+  document.querySelectorAll('.section').forEach(section => {
+    section.classList.remove('spring-section', 'summer-section', 'monsoon-section', 'autumn-section', 'winter-section');
+    section.classList.add(`${currentSeason.name.toLowerCase()}-section`);
+  });
+}
+
+// ==================== QUESTIONS DATABASE ====================
+const questions = {
+  Tamil: {
+    easy: [
+      { q: "ஔவையார் யாரைச் சந்திக்கிறார்?", o: ["பாரதி", "கம்பர்", "தொண்டடிமான்", "பாண்டியன்"], a: 2 },
+      { q: "சிறுமி சித்தப்பாவிடம் எதை கேட்கிறாள்?", o: ["உணவு", "செருப்பு", "புத்தகம்", "பணம்"], a: 1 },
+      { q: "இரட்டடைமலை சீனிவாசன் கலந்து கொண்ட மாநாடு?", o: ["சைமன் கமிஷன்", "வட்டமேசை மாநாடு", "சுதேசி இயக்கம்", "உப்பு சத்தியாகிரகம்"], a: 1 },
+      { q: "மெய்ஞ்ஞான ஒளி எந்த வகை பாடம்?", o: ["இலக்கணம்", "அறம்", "கதை", "கவிதை"], a: 1 },
+      { q: "திருக்குறள் இயற்றியவர் யார்?", o: ["பாரதி", "கம்பர்", "திருவள்ளுவர்", "அண்ணா"], a: 2 }
+    ],
+    medium: [
+      { q: "தொண்டடிமான் ஔவையாரை ஏன் வரவேற்கிறார்?", o: ["பாடம் சொல்ல", "வேலைக்காக", "போர் நிறுத்த தூதராக", "ஆசீர்வாதம் பெற"], a: 2 },
+      { q: "சிறுமி ஏன் செருப்பு கேட்கிறாள்?", o: ["ஓட", "கல் குத்தும், வெயில் சுடும்", "விளையாட", "அழகு பார்க்க"], a: 1 },
+      { q: "இரட்டடை வாக்குரிமை யாருக்காக?", o: ["விவசாயிகள்", "அதிகாரிகள்", "பிரித்துவைத்த சமூகத்தினர்", "பெண்கள்"], a: 2 },
+      { q: "மெய்ஞ்ஞான ஒளி என்ன கூறுகிறது?", o: ["பணம்", "சிந்தனை, ஞானம்", "இசை", "படம்"], a: 1 },
+      { q: "அறத்தால் வருவதே இன்பம் கருத்து?", o: ["கோபம் இன்பம் தரும்", "அறம் நன்மை தரும்", "பொய் நல்லது", "போராட்டம் முக்கியம்"], a: 1 }
+    ],
+    hard: [
+      { q: "ஔவையார் வருகையின் அரசியல் நோக்கம்?", o: ["போருக்கு உதவ", "போர் நிறுத்த தூது", "வருகை தர", "ஆசியளிக்க"], a: 1 },
+      { q: "தொண்டடிமான் ஏன் மரியாதை செய்கிறார்?", o: ["புரட்சி தலைவர்", "தமிழ்ப்புலவர்", "படைத் தலைவர்", "விவசாயி"], a: 1 },
+      { q: "இரட்டடை வாக்குரிமை எந்த தத்துவத்திற்கு எதிரானது?", o: ["சமத்துவம்", "பாகுபாடு", "பயம்", "பலவீனம்"], a: 0 },
+      { q: "வட்டமேசை மாநாட்டின் முக்கிய தீர்மானம்?", o: ["விளையாட்டு", "இந்திய அரசியல் உரிமை", "திருக்குறள்", "கலை"], a: 1 },
+      { q: "அயோத்திதாசர் சிந்தனைகள் எதை எதிர்க்கின்றன?", o: ["பகை", "ஜாதி பாகுபாடு", "அழகு", "சண்டை"], a: 1 }
+    ]
+  },
+  English: {
+    easy: [
+      { q: 'Choose noun', o: ['Run', 'Dog', 'Blue'], a: 1 },
+      { q: 'She __ in Chennai for three years.', o: ['lives', 'lived', 'has lived', 'living'], a: 2 },
+      { q: "In 'His First Flight', the theme mainly focuses on", o: ["fear vs courage", "love", "greed", "mystery"], a: 0 },
+      { q: "In 'The Grumble Family', the poet criticizes people who", o: ["enjoy life", "appreciate beauty", "complain constantly", "help others"], a: 2 },
+      { q: "In 'The Woman on Platform 8', the woman protects the boy from", o: ["friends", "thieves", "strangers", "railway guard"], a: 1 }
+    ],
+    medium: [
+      { q: 'Choose verb', o: ['Dog', 'Run', 'Blue'], a: 1 },
+      { q: 'Choose preposition', o: ['Under', 'Run', 'Blue'], a: 0 },
+      { q: "Choose the correct article: He is ___ honest man.", o: ["a", "an", "the", "no article"], a: 1 },
+      { q: "Choose the adjective: She has a beautiful dress.", o: ["she", "has", "beautiful", "dress"], a: 2 },
+      { q: "Choose the verb: They play football.", o: ["they", "play", "football", "none"], a: 1 }
+    ],
+    hard: [
+      { q: 'Choose adjective', o: ['Run', 'Dog', 'Blue'], a: 2 },
+      { q: 'Choose conjunction', o: ['And', 'Run', 'Blue'], a: 0 },
+      { q: "Identify the complex sentence:", o: ["I ran fast and caught the bus.", "When I arrived, the train had left.", "She sang and danced.", "He is tall but weak."], a: 1 },
+      { q: "Choose the correct indirect speech: She said, 'Where are you going?'", o: ["She asked where I was going.", "She asked where am I going.", "She asked where was I going.", "She asked where I going."], a: 0 },
+      { q: "Select the grammatically correct sentence:", o: ["Each of the boys have a pen.", "Each of the boys has a pen.", "Each boys has a pen.", "Each boys have pen."], a: 1 }
+    ]
+  },
+  Maths: {
+    easy: [
+      { q: "Which of the following is a rational number?", o: ["√2", "π", "3/5", "√7"], a: 2 },
+      { q: "Reciprocal of 4/9 is", o: ["9/4", "-9/4", "4/9", "-4/9"], a: 0 },
+      { q: "Which is a perfect square?", o: ["18", "25", "32", "45"], a: 1 },
+      { q: "Square root of 81 is", o: ["7", "8", "9", "10"], a: 2 },
+      { q: "Cube of 4 is", o: ["16", "64", "12", "48"], a: 1 }
+    ],
+    medium: [
+      { q: "Simplify: -3/4 + 5/4", o: ["1/2", "1", "2", "-1/2"], a: 1 },
+      { q: "Which is NOT a rational number?", o: ["-2", "0.25", "√3", "5/7"], a: 2 },
+      { q: "Square of 17 is", o: ["289", "256", "272", "300"], a: 0 },
+      { q: "Cube root of 216 is", o: ["4", "5", "6", "7"], a: 2 },
+      { q: "Curved surface area of a sphere depends on", o: ["radius", "diameter", "height", "edge"], a: 0 }
+    ],
+    hard: [
+      { q: 'x^2 = 9, x = ?', o: ['3', '-3', 'Both'], a: 2 },
+      { q: 'x^2 - 4 = 0, x = ?', o: ['2', '-2', 'Both'], a: 2 },
+      { q: "Value of √(169) + √(36)", o: ["17", "18", "19", "20"], a: 2 },
+      { q: "Which number is both square and cube?", o: ["16", "36", "64", "81"], a: 2 },
+      { q: "Simplify: (2/3) × (9/4)", o: ["3/2", "2/3", "9/6", "1"], a: 0 }
+    ]
+  },
+  Science: {
+    easy: [
+      { q: 'Unit of force?', o: ['Newton', 'Watt', 'Joule'], a: 0 },
+      { q: 'The amount of space occupied by a body is', o: ['mass', 'volume', 'density', 'area'], a: 1 },
+      { q: "The SI unit of energy is", o: ["joule", "watt", "newton", "pascal"], a: 0 },
+      { q: "Friction between layers of fluid is", o: ["rolling friction", "sliding friction", "static friction", "fluid friction"], a: 3 },
+      { q: "The bending of light is called", o: ["reflection", "refraction", "dispersion", "scattering"], a: 1 }
+    ],
+    medium: [
+      { q: 'What is gravity?', o: ['Push', 'Pull towards earth', 'Lift'], a: 1 },
+      { q: 'What is friction?', o: ['Force opposing motion', 'Push', 'Lift'], a: 0 },
+      { q: "The speed of light in vacuum is", o: ["3×10⁵ km/s", "3×10⁸ m/s", "3×10⁷ km/s", "8×10³ m/s"], a: 1 },
+      { q: "When a force stops acting, what happens to motion?", o: ["continues", "stops", "increases", "rotates"], a: 0 },
+      { q: "Focal length is half of", o: ["pole length", "principal axis", "radius of curvature", "diameter"], a: 2 }
+    ],
+    hard: [
+      { q: "Newton's second law?", o: ['F=ma', 'E=mc2', 'P=IV'], a: 0 },
+      { q: 'What is inertia?', o: ['Tendency to resist change', 'Force', 'Energy'], a: 0 },
+      { q: "Which one is a non-luminous body?", o: ["Sun", "Candle", "Moon", "Star"], a: 2 },
+      { q: "Pressure is measured in", o: ["N", "J", "Pa", "W"], a: 2 },
+      { q: "A body will sink if its density is", o: ["more than liquid", "less than liquid", "equal", "zero"], a: 0 }
+    ]
+  },
+  Social: {
+    easy: [
+      { q: "The primary source that provides a first-hand account of an event is:", o: ["A textbook summary", "A diary or letter from the period", "A modern encyclopedia entry", "A newspaper editorial from today"], a: 1 },
+      { q: "Which gas is most abundant in Earth's atmosphere?", o: ["Oxygen", "Nitrogen", "Carbon dioxide", "Argon"], a: 1 },
+      { q: "The head of state in a constitutional monarchy is:", o: ["The Prime Minister", "The King/Queen (monarch)", "The President", "The Chief Justice"], a: 1 },
+      { q: "The term 'democracy' means:", o: ["Rule by a few", "Rule by the people", "Rule by force", "Rule by a single party"], a: 1 },
+      { q: "Which continent is crossed by the Equator?", o: ["Africa", "Europe", "Antarctica", "All of the above"], a: 0 }
+    ],
+    medium: [
+      { q: 'Who wrote the Constitution?', o: ['Nehru', 'Ambedkar', 'Gandhi'], a: 1 },
+      { q: 'Who was the last Viceroy?', o: ['Mountbatten', 'Wavell', 'Linlithgow'], a: 0 },
+      { q: "A democratic government derives its power from:", o: ["Hereditary rule", "The consent of the governed", "Military force", "Religious authority"], a: 1 },
+      { q: "The major function of the judiciary is to:", o: ["Create laws", "Enforce laws", "Interpret and apply laws", "Organize elections"], a: 2 },
+      { q: "Which river flows through the city of Varanasi?", o: ["Yamuna", "Ganga", "Brahmaputra", "Godavari"], a: 1 }
+    ],
+    hard: [
+      { q: 'Year of Independence?', o: ['1947', '1950', '1945'], a: 0 },
+      { q: 'When was the Constitution adopted?', o: ['1950', '1949', '1947'], a: 1 },
+      { q: "The concept of 'separation of powers' means:", o: ["All powers in one person", "Dividing government into branches with separate functions", "Power centralized in a single ministry", "Power shared only with other countries"], a: 1 },
+      { q: "The term 'culture' refers to:", o: ["Only food and costumes", "Shared beliefs, customs, arts, and social behavior of a group", "Weather patterns", "Economic systems"], a: 1 },
+      { q: "Which body approves constitutional amendments in India?", o: ["The President alone", "The Parliament and the States (via ratification where required)", "The Supreme Court", "The Election Commission"], a: 1 }
+    ]
+  }
+};
+
+// ==================== GAME VARIABLES ====================
+let currentSubject = null;
+let currentLevel = null;
+let currentQuestionIndex = 0;
+let gameTimer = null;
+let gameScore = 0;
+let timeLimit = 15;
+let gameElements = [];
+let gameTarget = 0;
+
+// ==================== UI FUNCTIONS ====================
+function updateScoreDisplay() {
+  document.getElementById('currentScore').textContent = player.score;
+}
+
+function showScreen(screenId) {
+  document.querySelectorAll('.section').forEach(screen => {
+    screen.classList.add('hidden');
+  });
+  const screenElement = document.getElementById(screenId);
+  if (screenElement) {
+    screenElement.classList.remove('hidden');
+    // Apply season theme to all visible sections
+    applySeasonTheme();
+    // Ensure body background is visible
+    setTimeout(() => {
+      document.body.style.opacity = '1';
+    }, 10);
+  }
+}
+
+// ==================== SUBJECT MUSIC ====================
+const MAIN_BACKGROUND_MUSIC_SRC = 'https://cdn.pixabay.com/audio/2026/01/13/audio_9bfdf7a71a.mp3';
+
+const subjectMusic = {
+  'Maths': 'https://cdn.pixabay.com/audio/2025/06/21/audio_b1966a893e.mp3',
+  'Science': 'https://cdn.pixabay.com/audio/2025/04/16/audio_6544727e4a.mp3',
+  'English': 'https://cdn.pixabay.com/audio/2021/11/07/audio_ad461ba3a7.mp3',
+  'Social': 'https://cdn.pixabay.com/audio/2025/01/24/audio_e79f6ed5cf.mp3',
+  'Tamil': 'https://cdn.pixabay.com/audio/2024/06/10/audio_1d15e6b312.mp3'
+};
+
+function playSubjectMusic(subject) {
+  const musicElement = document.getElementById('backgroundMusic');
+  if (musicElement && subjectMusic[subject]) {
+    // Pause background music before switching
+    musicElement.pause();
+    musicElement.src = subjectMusic[subject];
+    musicElement.load();
+    musicElement.play().catch(e => console.log('Music play error:', e));
+  }
+}
+
+function resumeBackgroundMusic() {
+  const musicElement = document.getElementById('backgroundMusic');
+  if (musicElement) {
+    // Stop any subject music and restore background music
+    musicElement.pause();
+    musicElement.src = MAIN_BACKGROUND_MUSIC_SRC;
+    musicElement.load();
+    musicElement.play().catch(err => console.log('Audio play failed:', err));
+  }
+}
+
+// ==================== SUBJECT SELECTION ====================
+document.querySelectorAll('.subject').forEach(subjectCard => {
+  subjectCard.addEventListener('click', function() {
+    currentSubject = this.dataset.subject;
+   
+    // Play subject music
+    playSubjectMusic(currentSubject);
+   
+    // Update level selection title
+    document.getElementById('levelSelectionTitle').textContent = `Select Level - ${currentSubject}`;
+   
+    // Show level selection screen
+    showScreen('levelSection');
+   
+    // Update level buttons
+    updateLevelButtons();
+  });
+});
+
+// ==================== LEVEL SELECTION ====================
+function updateLevelButtons() {
+  const easyBtn = document.getElementById('easyLevelBtn');
+  const mediumBtn = document.getElementById('mediumLevelBtn');
+  const hardBtn = document.getElementById('hardLevelBtn');
+  const progressInfo = document.getElementById('levelProgressInfo');
+ 
+  // Get subject progress
+  const subjectProgress = player.levelProgress[currentSubject] || { easy: false, medium: false, hard: false };
+ 
+  // Easy is always available
+  easyBtn.disabled = false;
+  easyBtn.classList.remove('locked');
+  easyBtn.innerHTML = '⭐ Explorer (Easy)';
+ 
+  // Check Medium
+  if (subjectProgress.easy) {
+    mediumBtn.disabled = false;
+    mediumBtn.classList.remove('locked');
+    mediumBtn.innerHTML = '⭐⭐ Adventure (Medium) ✓';
+  } else {
+    mediumBtn.disabled = true;
+    mediumBtn.classList.add('locked');
+    mediumBtn.innerHTML = '⭐⭐ Adventure (Medium) 🔒';
+  }
+ 
+  // Check Hard
+  if (subjectProgress.medium) {
+    hardBtn.disabled = false;
+    hardBtn.classList.remove('locked');
+    hardBtn.innerHTML = '⭐⭐⭐ Champion (Hard) ✓';
+  } else {
+    hardBtn.disabled = true;
+    hardBtn.classList.add('locked');
+    hardBtn.innerHTML = '⭐⭐⭐ Champion (Hard) 🔒';
+  }
+ 
+  // Update progress info
+  let completed = 0;
+  if (subjectProgress.easy) completed++;
+  if (subjectProgress.medium) completed++;
+  if (subjectProgress.hard) completed++;
+ 
+  progressInfo.innerHTML = `Progress: <strong>${completed}/3</strong> levels completed`;
+  if (completed === 3) {
+    progressInfo.innerHTML += ' 🏆';
+  }
+}
+
+// Level button click handlers
+document.getElementById('easyLevelBtn').addEventListener('click', function() {
+  if (!this.disabled) {
+    selectLevel('easy');
+  }
+});
+
+document.getElementById('mediumLevelBtn').addEventListener('click', function() {
+  if (!this.disabled) {
+    const subjectProgress = player.levelProgress[currentSubject];
+    if (subjectProgress && subjectProgress.easy) {
+      selectLevel('medium');
+    } else {
+      alert("Please complete EASY level first!");
+    }
+  }
+});
+
+document.getElementById('hardLevelBtn').addEventListener('click', function() {
+  if (!this.disabled) {
+    const subjectProgress = player.levelProgress[currentSubject];
+    if (subjectProgress && subjectProgress.medium) {
+      selectLevel('hard');
+    } else {
+      alert("Please complete MEDIUM level first!");
+    }
+  }
+});
+
+function selectLevel(level) {
+  currentLevel = level;
+  currentQuestionIndex = 0;
+  gameScore = 0;
+ 
+  // Set time limit
+  timeLimit = level === 'easy' ? 15 : level === 'medium' ? 15 : 10;
+ 
+  // Show progress screen
+  showScreen('progressSection');
+  document.getElementById('levelTitle').textContent = `${currentSubject} - ${level.toUpperCase()} Level`;
+  document.getElementById('questionCount').textContent = `Get ready for ${questions[currentSubject][level].length} questions!`;
+ 
+  // Animate progress bar
+  let progress = 0;
+  const progressBar = document.getElementById('progressBar');
+  progressBar.style.width = '0%';
+ 
+  const progressInterval = setInterval(() => {
+    progress += 2;
+    progressBar.style.width = `${Math.min(progress, 100)}%`;
+   
+    if (progress >= 100) {
+      clearInterval(progressInterval);
+      // Start quiz after progress complete
+      setTimeout(startQuiz, 500);
+    }
+  }, 30);
+}
+
+// ==================== QUIZ FUNCTIONS ====================
+function startQuiz() {
+  showScreen('quizSection');
+  document.getElementById('quizTitle').textContent = `${currentSubject} - ${currentLevel.toUpperCase()} Level`;
+  loadQuestion();
+  startTimer();
+}
+
+function loadQuestion() {
+  const questionData = questions[currentSubject][currentLevel][currentQuestionIndex];
+ 
+  if (!questionData) {
+    finishQuiz();
+    return;
+  }
+ 
+  document.getElementById('question').textContent = questionData.q;
+  document.getElementById('questionCount').textContent = `Question ${currentQuestionIndex + 1} of ${questions[currentSubject][currentLevel].length}`;
+ 
+  const optionsContainer = document.getElementById('optionsContainer');
+  optionsContainer.innerHTML = '';
+ 
+  questionData.o.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+    button.onclick = () => checkAnswer(index, questionData.a);
+    optionsContainer.appendChild(button);
+  });
+}
+
+function startTimer() {
+  let timeLeft = timeLimit;
+  document.getElementById('timer').textContent = `⏱ ${timeLeft}s`;
+ 
+  clearInterval(gameTimer);
+  gameTimer = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timer').textContent = `⏱ ${timeLeft}s`;
+   
+    if (timeLeft <= 5) {
+      document.getElementById('timer').style.color = '#ff6b6b';
+      document.getElementById('timer').style.borderColor = '#ff6b6b';
+    }
+   
+    if (timeLeft <= 0) {
+      clearInterval(gameTimer);
+      nextQuestion();
+    }
+  }, 1000);
+}
+
+function checkAnswer(selectedIndex, correctIndex) {
+  clearInterval(gameTimer);
+ 
+  const buttons = document.querySelectorAll('#optionsContainer button');
+  buttons.forEach(btn => btn.disabled = true);
+ 
+  if (selectedIndex === correctIndex) {
+    buttons[selectedIndex].classList.add('correct');
+    player.score += 10;
+    gameScore += 10;
+    updateScoreDisplay();
+    savePlayerData();
+   
+    // Show correct feedback
+    document.getElementById('timer').textContent = '✅ Correct! +10 points';
+    document.getElementById('timer').style.color = '#2ecc71';
+    document.getElementById('timer').style.borderColor = '#2ecc71';
+  } else {
+    buttons[selectedIndex].classList.add('incorrect');
+    buttons[correctIndex].classList.add('correct');
+   
+    document.getElementById('timer').textContent = '❌ Try Next!';
+    document.getElementById('timer').style.color = '#e74c3c';
+    document.getElementById('timer').style.borderColor = '#e74c3c';
+  }
+ 
+  setTimeout(nextQuestion, 1500);
+}
+
+function nextQuestion() {
+  currentQuestionIndex++;
+  if (currentQuestionIndex < questions[currentSubject][currentLevel].length) {
+    // Reset timer styling
+    document.getElementById('timer').style.color = '#ff9a00';
+    document.getElementById('timer').style.borderColor = '#ff9a00';
+   
+    loadQuestion();
+    startTimer();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  // Mark level as completed
+  if (!player.levelProgress[currentSubject]) {
+    player.levelProgress[currentSubject] = { easy: false, medium: false, hard: false };
+  }
+  player.levelProgress[currentSubject][currentLevel] = true;
+  savePlayerData();
+ 
+  // Start subject-specific mini-game
+  startSubjectMiniGame();
+}
+
+// ==================== SUBJECT-SPECIFIC MINI GAMES ====================
+function startSubjectMiniGame() {
+  showScreen('gameSection');
+  document.getElementById('continueBtn').disabled = true;
+ 
+  // Clear previous game
+  const gameArea = document.getElementById('gameArea');
+  gameArea.innerHTML = '';
+  gameElements = [];
+ 
+  // Set game title based on subject
+  document.getElementById('gameTitle').textContent = `🎮 ${currentSubject} Mini Game`;
+ 
+  // Set specific game background
+  gameArea.className = 'game-container';
+ 
+  // Start specific game for each subject
+  switch(currentSubject) {
+    case 'Maths':
+      startMathsGame();
+      break;
+    case 'Science':
+      startScienceGame();
+      break;
+    case 'English':
+      startEnglishGame();
+      break;
+    case 'Social':
+      startSocialGame();
+      break;
+    case 'Tamil':
+      startTamilGame();
+      break;
+  }
+}
+
+// ==================== MATHS GAME - NUMBER HUNT ====================
+function startMathsGame() {
+  document.getElementById('gameArea').classList.add('science-game');
+  document.getElementById('gameInstruction').textContent = 'Click the prime numbers! Find 5 prime numbers.';
+  gameTarget = 5;
+  let collected = 0;
+ 
+  const gameArea = document.getElementById('gameArea');
+ 
+  // Generate 12 random numbers (mix of prime and non-prime)
+  const numbers = [];
+  for (let i = 0; i < 12; i++) {
+    // 50% chance to generate prime number
+    if (Math.random() > 0.5) {
+      // Prime numbers between 1-50
+      const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47];
+      numbers.push(primes[Math.floor(Math.random() * primes.length)]);
+    } else {
+      // Non-prime numbers
+      numbers.push(Math.floor(Math.random() * 50) + 1);
+    }
+  }
+ 
+  // Create number bubbles
+  numbers.forEach((num, index) => {
+    const bubble = document.createElement('div');
+    bubble.className = 'game-element number-bubble';
+    bubble.textContent = num;
+    bubble.style.left = (index % 4) * 22 + 10 + '%';
+    bubble.style.top = Math.floor(index / 4) * 25 + 15 + '%';
+   
+    // Check if number is prime
+    const isPrime = isPrimeNumber(num);
+   
+    bubble.onclick = function() {
+      if (isPrime) {
+        collected++;
+        gameScore += 5;
+        player.score += 5;
+        updateScoreDisplay();
+        savePlayerData();
+       
+        // Create particle effect
+        createParticle(this, '+5', '#2ecc71');
+       
+        // Animate bubble
+        this.style.transform = 'scale(1.5)';
+        this.style.opacity = '0.5';
+       
+        setTimeout(() => {
+          this.remove();
+          // Add new number
+          const newNum = Math.floor(Math.random() * 50) + 1;
+          const newBubble = document.createElement('div');
+          newBubble.className = 'game-element number-bubble';
+          newBubble.textContent = newNum;
+          newBubble.style.left = Math.random() * 80 + 10 + '%';
+          newBubble.style.top = Math.random() * 60 + 20 + '%';
+         
+          const newIsPrime = isPrimeNumber(newNum);
+          newBubble.onclick = bubble.onclick;
+         
+          gameArea.appendChild(newBubble);
+        }, 300);
+       
+        // Update instruction
+        document.getElementById('gameInstruction').textContent =
+          `Found ${collected}/${gameTarget} prime numbers! +${collected * 5} points`;
+       
+        if (collected >= gameTarget) {
+          document.getElementById('continueBtn').disabled = false;
+          document.getElementById('gameInstruction').textContent =
+            `🎉 Found all ${gameTarget} prime numbers! +${gameTarget * 5} points`;
+        }
+      } else {
+        createParticle(this, 'Not Prime!', '#e74c3c');
+        this.style.transform = 'scale(0.8)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 300);
+      }
+    };
+   
+    gameArea.appendChild(bubble);
+  });
+ 
+  function isPrimeNumber(num) {
+    if (num <= 1) return false;
+    if (num <= 3) return true;
+    if (num % 2 === 0 || num % 3 === 0) return false;
+    for (let i = 5; i * i <= num; i += 6) {
+      if (num % i === 0 || num % (i + 2) === 0) return false;
+    }
+    return true;
+  }
+}
+
+// ==================== SCIENCE GAME - ROCKET LAUNCH ====================
+function startScienceGame() {
+  document.getElementById('gameArea').classList.add('science-game');
+  document.getElementById('gameInstruction').textContent = 'Fuel the rocket! Collect 6 fuel cells to launch.';
+  gameTarget = 6;
+  let fuelCollected = 0;
+ 
+  const gameArea = document.getElementById('gameArea');
+ 
+  // Create rocket
+  const rocket = document.createElement('div');
+  rocket.className = 'game-element rocket';
+  rocket.textContent = '🚀';
+  rocket.style.left = '50%';
+  rocket.style.bottom = '50px';
+  rocket.style.transform = 'translateX(-50%)';
+  rocket.style.fontSize = '60px';
+  gameArea.appendChild(rocket);
+ 
+  // Create launch pad
+  const launchPad = document.createElement('div');
+  launchPad.className = 'launch-pad';
+  gameArea.appendChild(launchPad);
+ 
+  // Create fuel cells
+  for (let i = 0; i < 8; i++) {
+    const fuel = document.createElement('div');
+    fuel.className = 'game-element fuel-cell';
+    fuel.textContent = '⛽';
+    fuel.style.left = (i % 4) * 22 + 15 + '%';
+    fuel.style.top = Math.floor(i / 4) * 30 + 15 + '%';
+   
+    fuel.onclick = function() {
+      fuelCollected++;
+      gameScore += 5;
+      player.score += 5;
+      updateScoreDisplay();
+      savePlayerData();
+     
+      // Create particle effect
+      createParticle(this, '+5', '#00f2fe');
+     
+      // Animate fuel moving to rocket
+      this.style.transition = 'all 0.5s ease';
+      this.style.left = '50%';
+      this.style.top = 'calc(100% - 100px)';
+      this.style.transform = 'translateX(-50%) scale(0.5)';
+      this.style.opacity = '0.5';
+     
+      // Update rocket appearance based on fuel
+      const fuelPercent = (fuelCollected / gameTarget) * 100;
+      rocket.style.filter = `brightness(${100 + fuelPercent}%) drop-shadow(0 0 10px rgba(255, 154, 0, ${fuelPercent/100}))`;
+     
+      // Remove click event
+      this.onclick = null;
+     
+      // Remove after animation
+      setTimeout(() => {
+        this.remove();
+      }, 500);
+     
+      // Update instruction
+      document.getElementById('gameInstruction').textContent =
+        `Fuel: ${fuelCollected}/${gameTarget} cells collected! +${fuelCollected * 5} points`;
+     
+      if (fuelCollected >= gameTarget) {
+        document.getElementById('continueBtn').disabled = false;
+       
+        // Launch rocket animation
+        setTimeout(() => {
+          document.getElementById('gameInstruction').textContent =
+            `🎉 Rocket launching! 3... 2... 1... LIFTOFF! +${gameTarget * 5} points`;
+         
+          rocket.style.transition = 'all 2s ease';
+          rocket.style.bottom = '100%';
+          rocket.style.transform = 'translateX(-50%) rotate(45deg)';
+         
+          // Add smoke trail
+          const smoke = document.createElement('div');
+          smoke.textContent = '💨💨💨';
+          smoke.style.position = 'absolute';
+          smoke.style.left = '50%';
+          smoke.style.bottom = '50px';
+          smoke.style.transform = 'translateX(-50%)';
+          smoke.style.fontSize = '30px';
+          smoke.style.opacity = '0.7';
+          smoke.style.animation = 'smokeAnimation 2s forwards';
+          gameArea.appendChild(smoke);
+         
+          // Add CSS for smoke animation
+          const style = document.createElement('style');
+          style.textContent = `
+            @keyframes smokeAnimation {
+              0% { transform: translateX(-50%) scale(1); opacity: 0.7; }
+              100% { transform: translateX(-50%) scale(3) translateY(-100px); opacity: 0; }
+            }
+          `;
+          document.head.appendChild(style);
+        }, 1000);
+      }
+    };
+   
+    gameArea.appendChild(fuel);
+  }
+}
+
+// ==================== ENGLISH GAME - WORD FORMATION ====================
+function startEnglishGame() {
+  // WRONG: document.getElementById('gameArea').classList.add('science-game');
+  // CORRECT:
+  document.getElementById('gameArea').classList.add('science-game'); // ivvalavu dhaan English ku
+ 
+  const words = ['LEARN', 'STUDY', 'BOOK', 'READ', 'WRITE', 'CLASS', 'SCHOOL', 'TEACH'];
+  const targetWord = words[Math.floor(Math.random() * words.length)];
+  const shuffledLetters = targetWord.split('').sort(() => Math.random() - 0.5);
+
+  document.getElementById('gameInstruction').textContent =
+    `Form the word: ${'_ '.repeat(targetWord.length).trim().replace(/ /g, ' _ ')} (${targetWord.length} letters)`;
+
+  const gameArea = document.getElementById('gameArea');
+  gameArea.innerHTML = '';
+  let formedWord = [];
+
+  // Create letter tiles
+  shuffledLetters.forEach((letter, index) => {
+    const tile = document.createElement('div');
+    tile.className = 'game-element word-tile';
+    tile.textContent = letter;
+    tile.style.left = (index % 4) * 22 + 10 + '%';
+    tile.style.top = Math.floor(index / 4) * 30 + 15 + '%';
+    tile.dataset.letter = letter;
+
+    const handleClick = function() {
+      const clickedLetter = this.dataset.letter;
+      formedWord.push(clickedLetter);
+      gameScore += 2;
+      player.score += 2;
+      updateScoreDisplay();
+      savePlayerData();
+
+      createParticle(this, '+2', '#43e97b');
+
+      this.style.left = 15 + (formedWord.length - 1) * 12 + '%';
+      this.style.top = '70%';
+      this.style.transform = 'scale(1.2)';
+      this.onclick = null;
+
+      const currentWord = formedWord.join('');
+      document.getElementById('gameInstruction').textContent =
+        `Formed: ${currentWord}${'_ '.repeat(targetWord.length - formedWord.length).trim()}`;
+
+      if (formedWord.length === targetWord.length) {
+        if (currentWord === targetWord) {
+          gameScore += 20;
+          player.score += 20;
+          updateScoreDisplay();
+          savePlayerData();
+
+          document.getElementById('continueBtn').disabled = false;
+          document.getElementById('gameInstruction').textContent =
+            `🎉 Correct! "${targetWord}" formed! +${20 + (targetWord.length * 2)} points`;
+        } else {
+          document.getElementById('gameInstruction').textContent =
+            `Try again! Formed "${currentWord}" but need "${targetWord}"`;
+         
+          setTimeout(() => {
+            formedWord = [];
+            document.getElementById('gameInstruction').textContent =
+              `Form the word: ${'_ '.repeat(targetWord.length).trim().replace(/ /g, ' _ ')}`;
+           
+            document.querySelectorAll('.word-tile').forEach((tile, idx) => {
+              tile.style.left = (idx % 4) * 22 + 10 + '%';
+              tile.style.top = Math.floor(idx / 4) * 30 + 15 + '%';
+              tile.style.transform = '';
+              tile.onclick = handleClick;
+            });
+          }, 2000);
+        }
+      }
+    };
+
+    tile.onclick = handleClick;
+    gameArea.appendChild(tile);
+  });
+}
+
+// ==================== SOCIAL GAME - FLAG MATCH ====================
+function startSocialGame() {
+  document.getElementById('gameArea').classList.add('social-game');
+ 
+  const countries = [
+    { name: 'India', flag: '🇮🇳', capital: 'New Delhi' },
+    { name: 'USA', flag: '🇺🇸', capital: 'Washington D.C.' },
+    { name: 'UK', flag: '🇬🇧', capital: 'London' },
+    { name: 'Japan', flag: '🇯🇵', capital: 'Tokyo' },
+    { name: 'Australia', flag: '🇦🇺', capital: 'Canberra' },
+    { name: 'Brazil', flag: '🇧🇷', capital: 'Brasília' },
+    { name: 'Germany', flag: '🇩🇪', capital: 'Berlin' },
+    { name: 'France', flag: '🇫🇷', capital: 'Paris' }
+  ];
+ 
+  // Select 4 unique countries
+  const selectedCountries = [];
+  const usedIndices = new Set();
+ 
+  while (selectedCountries.length < 4) {
+    const randomIndex = Math.floor(Math.random() * countries.length);
+    if (!usedIndices.has(randomIndex)) {
+      selectedCountries.push(countries[randomIndex]);
+      usedIndices.add(randomIndex);
+    }
+  }
+ 
+  // Target country
+  const targetCountry = selectedCountries[Math.floor(Math.random() * 4)];
+ 
+  document.getElementById('gameInstruction').textContent =
+    `Find the flag of ${targetCountry.name}! Capital: ${targetCountry.capital}`;
+  gameTarget = 1;
+ 
+  const gameArea = document.getElementById('gameArea');
+  gameArea.innerHTML = '';
+ 
+  let gameOver = false; // Game status tracker
+
+  // Shuffle and display flags
+  selectedCountries.sort(() => Math.random() - 0.5).forEach((country, index) => {
+    const flagCard = document.createElement('div');
+    flagCard.className = 'game-element flag-card';
+    flagCard.style.left = (index % 2) * 40 + 15 + '%';
+    flagCard.style.top = Math.floor(index / 2) * 40 + 15 + '%';
+    flagCard.dataset.country = country.name;
+   
+    const flagEmoji = document.createElement('div');
+    flagEmoji.className = 'flag-emoji';
+    flagEmoji.textContent = country.flag;
+   
+    const countryLabel = document.createElement('div');
+    countryLabel.className = 'country-name';
+    countryLabel.textContent = country.name;
+   
+    flagCard.appendChild(flagEmoji);
+    flagCard.appendChild(countryLabel);
+   
+    flagCard.onclick = function() {
+      if (gameOver) return; // Game already finished
+     
+      const clickedCountry = this.dataset.country;
+     
+      if (clickedCountry === targetCountry.name) {
+        gameScore += 10;
+        player.score += 10;
+        updateScoreDisplay();
+        savePlayerData();
+       
+        createParticle(this, 'Correct! +10', '#2ecc71');
+        this.style.transform = 'scale(1.2)';
+        this.style.borderColor = '#2ecc71';
+        this.style.boxShadow = '0 0 20px #2ecc71';
+       
+        document.getElementById('continueBtn').disabled = false;
+        document.getElementById('gameInstruction').textContent =
+          `🎉 Correct! ${targetCountry.flag} ${targetCountry.name} +10 points`;
+       
+        gameOver = true; // Mark game as finished
+      } else {
+        createParticle(this, 'Wrong flag!', '#e74c3c');
+        this.style.transform = 'scale(0.9)';
+        this.style.borderColor = '#e74c3c';
+        this.style.opacity = '0.6'; // Dim the wrong flag
+       
+        // Keep click events active for other flags
+        // Don't disable all cards - allow retry
+       
+        document.getElementById('gameInstruction').textContent =
+          `Wrong! Try another flag. Find: ${targetCountry.name}`;
+       
+        // Restore animation after a short delay
+        setTimeout(() => {
+          this.style.transform = '';
+          this.style.borderColor = 'white';
+        }, 300);
+      }
+    };
+   
+    gameArea.appendChild(flagCard);
+  });
+}
+
+// ==================== TAMIL GAME - POETRY MATCH ====================
+function startTamilGame() {
+  document.getElementById('gameArea').classList.add('tamil-game');
+ 
+  const tamilPoems = [
+    { line: "அகர முதல எழுத்தெல்லாம் ஆதி", author: "ஔவையார்" },
+    { line: "யாதும் ஊரே யாவரும் கேளிர்", author: "கணியன் பூங்குன்றனார்" },
+    { line: "செந்தமிழ் நாடெனும் போதினிலே", author: "பாரதியார்" },
+    { line: "கற்க கசடற கற்பவை", author: "திருவள்ளுவர்" },
+    { line: "மெய்யென மாட்டார்கள் மெய்ந்நெறி நில்லார்கள்", author: "தாயுமானவர்" },
+    { line: "பிறப்பொக்கும் எல்லா உயிர்க்கும்", author: "புலவர்" }
+  ];
+ 
+  // Select 3 random poems
+  const selectedPoems = [];
+  while (selectedPoems.length < 3) {
+    const randomPoem = tamilPoems[Math.floor(Math.random() * tamilPoems.length)];
+    if (!selectedPoems.find(p => p.line === randomPoem.line)) {
+      selectedPoems.push(randomPoem);
+    }
+  }
+ 
+  // Select target poem
+  const targetPoem = selectedPoems[Math.floor(Math.random() * 3)];
+  const shuffledAuthors = selectedPoems.map(p => p.author).sort(() => Math.random() - 0.5);
+ 
+  document.getElementById('gameInstruction').textContent =
+    `Match the poetry line with its correct author!`;
+ 
+  const gameArea = document.getElementById('gameArea');
+  let attempts = 0;
+ 
+  // Display the poetry line
+  const poemLine = document.createElement('div');
+  poemLine.className = 'poetry-line';
+  poemLine.textContent = `"${targetPoem.line}"`;
+  poemLine.style.left = '50%';
+  poemLine.style.top = '20%';
+  poemLine.style.transform = 'translateX(-50%)';
+  gameArea.appendChild(poemLine);
+ 
+  // Display author options
+  shuffledAuthors.forEach((author, index) => {
+    const authorCard = document.createElement('div');
+    authorCard.className = 'game-element word-tile';
+    authorCard.textContent = author;
+    authorCard.style.left = (index % 3) * 30 + 20 + '%';
+    authorCard.style.top = '60%';
+    authorCard.style.width = '25%';
+    authorCard.style.textAlign = 'center';
+   
+    authorCard.onclick = function() {
+      attempts++;
+     
+      if (author === targetPoem.author) {
+        const points = Math.max(15 - attempts * 3, 5); // More points for fewer attempts
+        gameScore += points;
+        player.score += points;
+        updateScoreDisplay();
+        savePlayerData();
+       
+        // Create particle effect
+        createParticle(this, `+${points}`, '#ff9a00');
+       
+        // Animate card
+        this.style.transform = 'scale(1.3)';
+        this.style.background = 'linear-gradient(135deg, #2ecc71, #27ae60)';
+       
+        document.getElementById('continueBtn').disabled = false;
+        document.getElementById('gameInstruction').textContent =
+          `🎉 Correct! "${targetPoem.line}" was written by ${targetPoem.author}! +${points} points`;
+       
+        // Remove click events
+        document.querySelectorAll('.word-tile').forEach(card => {
+          card.onclick = null;
+        });
+      } else {
+        createParticle(this, 'Try again!', '#e74c3c');
+        this.style.transform = 'scale(0.9)';
+        this.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+        setTimeout(() => {
+          this.style.transform = '';
+          this.style.background = '';
+        }, 300);
+       
+        document.getElementById('gameInstruction').textContent =
+          `Not quite! Try again. Attempts: ${attempts}`;
+      }
+    };
+   
+    gameArea.appendChild(authorCard);
+  });
+}
+
+// ==================== COMMON GAME FUNCTIONS ====================
+function createParticle(element, text, color) {
+  const particle = document.createElement('div');
+  particle.className = 'particle';
+  particle.textContent = text;
+  particle.style.left = element.style.left;
+  particle.style.top = element.style.top;
+  particle.style.color = color;
+  document.getElementById('gameArea').appendChild(particle);
+ 
+  // Remove particle after animation
+  setTimeout(() => particle.remove(), 1000);
+}
+
+function giveHint() {
+  switch(currentSubject) {
+    case 'Maths':
+      alert('💡 Hint: Prime numbers are divisible only by 1 and themselves. Examples: 2, 3, 5, 7, 11...');
+      break;
+    case 'Science':
+      alert('💡 Hint: Click on the fuel cells (⛽) to collect them and launch the rocket!');
+      break;
+    case 'English':
+      alert('💡 Hint: Try arranging the letters to form a common English word related to education.');
+      break;
+    case 'Social':
+      alert('💡 Hint: Look for the flag that matches the country name shown.');
+      break;
+    case 'Tamil':
+      alert('💡 Hint: The poetry line is a famous Tamil verse. Think about well-known Tamil poets.');
+      break;
+  }
+}
+
+// ==================== COMPLETION SCREEN ====================
+function continueToNext() {
+  showScreen('completionSection');
+  document.getElementById('completionTitle').textContent = `🎉 ${currentSubject} - ${currentLevel.toUpperCase()} Level Completed!`;
+  document.getElementById('completionMessage').textContent = `You scored ${gameScore} points in this level! 🏆\nTotal Score: ${player.score}`;
+ 
+  const nextLevelBtn = document.getElementById('nextLevelBtn');
+  const levels = ['easy', 'medium', 'hard'];
+  const currentIndex = levels.indexOf(currentLevel);
+ 
+  if (currentIndex < levels.length - 1) {
+    nextLevelBtn.style.display = 'inline-block';
+    nextLevelBtn.textContent = `➡️ Continue to ${levels[currentIndex + 1].toUpperCase()}`;
+  } else {
+    nextLevelBtn.style.display = 'none';
+  }
+}
+
+function continueToNextLevel() {
+  const levels = ['easy', 'medium', 'hard'];
+  const currentIndex = levels.indexOf(currentLevel);
+ 
+  if (currentIndex < 2) {
+    currentLevel = levels[currentIndex + 1];
+    selectLevel(currentLevel);
+  }
+}
+
+function playAgain() {
+  // Reset game state
+  currentQuestionIndex = 0;
+  gameScore = 0;
+ 
+  // Ensure body is visible with background
+  document.body.style.opacity = '1';
+  document.body.style.visibility = 'visible';
+ 
+  // Restart background animation
+  document.body.style.animation = 'none';
+  setTimeout(() => {
+    document.body.style.animation = '';
+  }, 10);
+ 
+  // Reapply season background theme
+  applySeasonTheme();
+ 
+  // Call selectLevel to restart the quiz
+  selectLevel(currentLevel);
+}
+
+function backToSubjects() {
+  currentSubject = null;
+  currentLevel = null;
+  // Resume background music when going back to subjects
+  resumeBackgroundMusic();
+  showScreen('subjectSection');
+}
+
+// ==================== INITIALIZE GAME ====================
+// Apply season theme on load
+window.addEventListener('DOMContentLoaded', () => {
+  applySeasonTheme();
+  updateScoreDisplay();
+ 
+  // Initialize background music
+  const backgroundMusic = document.getElementById('backgroundMusic');
+  if (backgroundMusic) {
+    backgroundMusic.volume = 0.5; // Set to 50% volume
+   
+    // Function to start music
+    const startMusic = () => {
+      backgroundMusic.muted = false;
+      backgroundMusic.play().then(() => {
+        console.log('Music playing');
+      }).catch(err => {
+        console.log('Music play error:', err);
+      });
+    };
+   
+    // Allow music to start on first user interaction
+    const enableMusicOnInteraction = () => {
+      startMusic();
+      document.removeEventListener('click', enableMusicOnInteraction);
+      document.removeEventListener('keydown', enableMusicOnInteraction);
+      document.removeEventListener('touchstart', enableMusicOnInteraction);
+    };
+   
+    document.addEventListener('click', enableMusicOnInteraction);
+    document.addEventListener('keydown', enableMusicOnInteraction);
+    document.addEventListener('touchstart', enableMusicOnInteraction);
+  }
+ 
+  // Add click effects to all buttons
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = '';
+      }, 150);
+    });
+  });
+ 
+  // Add keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '1' && document.getElementById('subjectSection').classList.contains('hidden') === false) {
+      document.querySelector('.subject.maths').click();
+    }
+    if (e.key === '2' && document.getElementById('subjectSection').classList.contains('hidden') === false) {
+      document.querySelector('.subject.science').click();
+    }
+    if (e.key === '3' && document.getElementById('subjectSection').classList.contains('hidden') === false) {
+      document.querySelector('.subject.english').click();
+    }
+    if (e.key === '4' && document.getElementById('subjectSection').classList.contains('hidden') === false) {
+      document.querySelector('.subject.social').click();
+    }
+    if (e.key === '5' && document.getElementById('subjectSection').classList.contains('hidden') === false) {
+      document.querySelector('.subject.tamil').click();
+    }
+  });
+});
+
+// ==================== PDF UPLOAD & AUTO QUESTION GENERATION ====================
+let pdfExtractedText = '';
+let uploadedPdfSubject = null;
+
+async function uploadPDF() {
+  const pdfInput = document.getElementById('pdfUpload');
+  const statusDiv = document.getElementById('pdfStatus');
+  const generatedDiv = document.getElementById('generatedQuestions');
+ 
+  if (!pdfInput.files[0]) {
+    statusDiv.textContent = '❌ Please select a PDF file';
+    return;
+  }
+ 
+  statusDiv.textContent = '⏳ Processing PDF...';
+  generatedDiv.innerHTML = '';
+ 
+  const file = pdfInput.files[0];
+  const reader = new FileReader();
+ 
+  reader.onload = async (e) => {
+    try {
+      const pdf = await pdfjsLib.getDocument(e.target.result).promise;
+      let allText = '';
+     
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const textContent = await page.getTextContent();
+        allText += textContent.items.map(item => item.str).join(' ') + '\n';
+      }
+     
+      pdfExtractedText = allText;
+      statusDiv.textContent = '✅ PDF processed! Generating questions...';
+     
+      const generatedQuestions = generateQuestionsFromText(allText);
+      displayGeneratedQuestions(generatedQuestions);
+     
+    } catch (err) {
+      statusDiv.textContent = '❌ Error processing PDF: ' + err.message;
+    }
+  };
+ 
+  reader.readAsArrayBuffer(file);
+}
+
+function generateQuestionsFromText(text) {
+  const sentences = text.match(/[^.!?]+[.!?]+/g) || [];
+  const questions = [];
+ 
+  for (let i = 0; i < Math.min(10, sentences.length); i++) {
+    const sentence = sentences[i].trim();
+   
+    if (sentence.length > 20 && sentence.length < 200) {
+      const words = sentence.split(' ');
+     
+      // Generate fill-in-blank question
+      if (words.length > 5) {
+        const blankIndex = Math.floor(Math.random() * (words.length - 2)) + 1;
+        const blankWord = words[blankIndex];
+        words[blankIndex] = '_____';
+       
+        const options = [blankWord];
+        while (options.length < 4) {
+          const randomWord = words[Math.floor(Math.random() * words.length)];
+          if (!options.includes(randomWord) && randomWord.length > 2) {
+            options.push(randomWord);
+          }
+        }
+       
+        // Shuffle options
+        for (let j = options.length - 1; j > 0; j--) {
+          const k = Math.floor(Math.random() * (j + 1));
+          [options[j], options[k]] = [options[k], options[j]];
+        }
+       
+        questions.push({
+          q: words.join(' '),
+          o: options,
+          a: options.indexOf(blankWord)
+        });
+      }
+    }
+  }
+ 
+  return questions;
+}
+
+function displayGeneratedQuestions(questions) {
+  const generatedDiv = document.getElementById('generatedQuestions');
+  const statusDiv = document.getElementById('pdfStatus');
+ 
+  if (questions.length === 0) {
+    statusDiv.textContent = '❌ Could not generate questions from PDF';
+    return;
+  }
+ 
+  let html = `<h3>Generated ${questions.length} Questions from PDF:</h3>`;
+  html += '<div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">';
+ 
+  questions.forEach((q, idx) => {
+    html += `<div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+      <p><strong>Q${idx + 1}:</strong> ${q.q}</p>
+      <small>Options: ${q.o.join(', ')}</small>
+    </div>`;
+  });
+ 
+  html += '</div>';
+  html += `<div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.08); border-radius: 8px;">
+    <label style="display: block; margin-bottom: 10px; font-weight: bold;">
+      Subject Name (or leave as "CustomPDF"):
+    </label>
+    <input type="text" id="pdfSubjectName" placeholder="e.g., Biology, History, Geography" value="CustomPDF" style="width: 80%; padding: 8px; border-radius: 5px; border: 1px solid #4facfe; margin-bottom: 10px; color: black;">
+    <p style="font-size: 12px; color: #ffaa00; margin-bottom: 10px;">⚠️ <strong>NOTE:</strong> If you use an existing subject name (Maths, Science, English, Social, Tamil), it will REPLACE those questions with the generated ones!</p>
+    <button onclick="submitGeneratedQuestions(${JSON.stringify(questions).replace(/"/g, '&quot;')})" style="padding: 10px 20px; background: #4facfe; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">✅ Add These Questions</button>
+  </div>`;
+ 
+  generatedDiv.innerHTML = html;
+  statusDiv.textContent = '✅ Questions generated successfully! Name your subject and click Add.';
+}
+
+function submitGeneratedQuestions(qs) {
+  const subjectName = document.getElementById('pdfSubjectName').value.trim() || 'CustomPDF';
+ 
+  if (subjectName.length === 0) {
+    alert('❌ Please enter a subject name');
+    return;
+  }
+ 
+  useGeneratedQuestions(qs, subjectName);
+}
+
+function useGeneratedQuestions(qs, subject) {
+  // Add or update the subject with generated questions
+  if (!questions[subject]) {
+    questions[subject] = {};
+  }
+ 
+  questions[subject].easy = qs.slice(0, Math.ceil(qs.length / 3));
+  questions[subject].medium = qs.slice(Math.ceil(qs.length / 3), Math.ceil(2 * qs.length / 3));
+  questions[subject].hard = qs.slice(Math.ceil(2 * qs.length / 3));
+ 
+  // Initialize level progress for the new subject
+  if (!player.levelProgress[subject]) {
+    player.levelProgress[subject] = { easy: false, medium: false, hard: false };
+  }
+ 
+  uploadedPdfSubject = subject;
+ 
+  // Update subject list
+  const subjectContainer = document.querySelector('.subject-grid');
+  let existingBtn = document.querySelector(`.subject[data-subject="${subject}"]`);
+ 
+  if (!existingBtn) {
+    const btn = document.createElement('div');
+    btn.className = 'subject';
+    btn.setAttribute('data-subject', subject);
+    btn.innerHTML = `<div class="icon">📖</div><span>${subject}</span>`;
+    btn.style.cursor = 'pointer';
+   
+    // Add the same click handler as original subjects
+    btn.addEventListener('click', function() {
+      currentSubject = this.dataset.subject;
+      playSubjectMusic(currentSubject);
+      document.getElementById('levelSelectionTitle').textContent = `Select Level - ${currentSubject}`;
+      showScreen('levelSection');
+      updateLevelButtons();
+    });
+   
+    subjectContainer.appendChild(btn);
+  }
+ 
+  showScreen('subjectSection');
+  alert(`✅ Questions added! Select "${subject}" to start the quiz.`);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Add PDF upload button to subject section
+  const subjectSection = document.getElementById('subjectSection');
+  if (subjectSection && !document.getElementById('pdfUploadBtn')) {
+    const pdfBtn = document.createElement('button');
+    pdfBtn.id = 'pdfUploadBtn';
+    pdfBtn.textContent = '📚 Upload PDF for Questions';
+    pdfBtn.style.cssText = 'display: block; margin: 20px auto; padding: 15px 30px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px;';
+    pdfBtn.onclick = () => showScreen('pdfUploadSection');
+    subjectSection.appendChild(pdfBtn);
+  }
+});
+
+// Add a refresh button for testing
+const refreshBtn = document.createElement('button');
+refreshBtn.textContent = '🔄 Refresh Game';
+refreshBtn.style.position = 'fixed';
+refreshBtn.style.bottom = '20px';
+refreshBtn.style.right = '20px';
+refreshBtn.style.zIndex = '1000';
+refreshBtn.style.padding = '10px 15px';
+refreshBtn.style.fontSize = '14px';
+refreshBtn.style.background = 'linear-gradient(135deg, #ff6b6b, #ee5a52)';
+refreshBtn.onclick = () => {
+  if (confirm('Refresh game and reset progress?')) {
+    localStorage.removeItem('eduFun8');
+    location.reload();
+  }
+};
+document.body.appendChild(refreshBtn);
+
+// WINTER EMOJI FLOWING EFFECT
+const winterEmojis = ['❄️', '＊', '･', '･ﾟ', '✧', '✦' ];
+const settledEmojis = ['⛄','❄️', '❅', '❆',];
+
+const emojiContainer = document.createElement('div');
+emojiContainer.className = 'emoji-flow-container';
+document.body.appendChild(emojiContainer);
+
+// Create settled emojis at the bottom
+function createSettledEmojis() {
+  const settledContainer = document.createElement('div');
+  settledContainer.style.position = 'fixed';
+  settledContainer.style.bottom = '0';
+  settledContainer.style.left = '0';
+  settledContainer.style.width = '100%';
+  settledContainer.style.display = 'flex';
+  settledContainer.style.justifyContent = 'space-between';
+  settledContainer.style.paddingLeft = '20px';
+  settledContainer.style.paddingRight = '20px';
+  settledContainer.style.pointerEvents = 'none';
+  settledContainer.style.zIndex = '2';
+  settledContainer.style.flexWrap = 'wrap';
+  settledContainer.style.gap = '15px';
+ 
+  for (let i = 0; i < 20; i++) {
+    const emoji = document.createElement('div');
+    emoji.className = 'settled-emoji';
+    emoji.textContent = settledEmojis[Math.floor(Math.random() * settledEmojis.length)];
+    emoji.style.animationDelay = (i * 0.3) + 's';
+    settledContainer.appendChild(emoji);
+  }
+ 
+  document.body.appendChild(settledContainer);
+}
+
+function createFlowingEmoji() {
+  const emoji = document.createElement('div');
+  emoji.className = 'flowing-emoji';
+  emoji.textContent = winterEmojis[Math.floor(Math.random() * winterEmojis.length)];
+ 
+  const randomLeft = Math.random() * window.innerWidth;
+  const randomDuration = 8 + Math.random() * 4;
+  const randomDelay = Math.random() * 2;
+ 
+  emoji.style.left = randomLeft + 'px';
+  emoji.style.top = '-50px';
+  emoji.style.animationDuration = randomDuration + 's';
+  emoji.style.animationDelay = randomDelay + 's';
+ 
+  emojiContainer.appendChild(emoji);
+ 
+  setTimeout(() => emoji.remove(), (randomDuration + randomDelay) * 1000);
+}
+
+// Create settled emojis at bottom
+createSettledEmojis();
+
+// Create emojis continuously
+setInterval(createFlowingEmoji, 500);
+
+// Create initial batch of emojis
+for (let i = 0; i < 15; i++) {
+  createFlowingEmoji();
+}
+
+// WINTER BACKGROUND AUTO-CHANGE
+const winterBackgrounds = [
+  'url(https://images.pexels.com/photos/29802300/pexels-photo-29802300.jpeg)',
+  'url(https://images.pexels.com/photos/29794384/pexels-photo-29794384.jpeg)',
+  'url(https://images.pexels.com/photos/1624988/pexels-photo-1624988.jpeg)',
+  'url(https://images.pexels.com/photos/813871/pexels-photo-813871.jpeg)',
+  'url(https://images.pexels.com/photos/29802292/pexels-photo-29802292.jpeg)',
+  'url(https://images.pexels.com/photos/18341479/pexels-photo-18341479.jpeg)',
+  'url(https://images.pexels.com/photos/271471/pexels-photo-271471.jpeg)',
+  'url(https://images.pexels.com/photos/20192506/pexels-photo-20192506.jpeg)',
+  'url(https://images.pexels.com/photos/749166/pexels-photo-749166.jpeg)',
+  'url(https://images.pexels.com/photos/6553833/pexels-photo-6553833.jpeg)'
+];
+
+// Pre-load all images
+winterBackgrounds.forEach(bg => {
+  const img = new Image();
+  img.src = bg.replace('url(', '').replace(')', '');
+});
+
+let currentBackgroundIndex = 0;
+let slideshowComplete = false;
+let slideshowInterval = null;
+
+function updateSlideshowIndicators() {
+  const dots = document.querySelectorAll('.slide-dot');
+  dots.forEach((dot, index) => {
+    if (index === currentBackgroundIndex) {
+      dot.classList.add('active');
+    } else {
+      dot.classList.remove('active');
+    }
+  });
+}
+
+function changeWinterBackground() {
+  document.body.style.backgroundImage = winterBackgrounds[currentBackgroundIndex];
+  document.body.style.backgroundSize = 'cover';
+  document.body.style.backgroundAttachment = 'fixed';
+  document.body.style.backgroundRepeat = 'no-repeat';
+  updateSlideshowIndicators();
+ 
+  // Move to next image
+  currentBackgroundIndex++;
+ 
+  // Check if slideshow is complete
+  if (currentBackgroundIndex >= winterBackgrounds.length) {
+    slideshowComplete = true;
+    currentBackgroundIndex = winterBackgrounds.length - 1; // Stay on last image
+    clearInterval(slideshowInterval); // Stop the slideshow
+  }
+}
+
+function goToSlide(index) {
+  currentBackgroundIndex = index;
+  document.body.style.backgroundImage = winterBackgrounds[currentBackgroundIndex];
+  document.body.style.backgroundSize = 'cover';
+  document.body.style.backgroundAttachment = 'fixed';
+  document.body.style.backgroundRepeat = 'no-repeat';
+  updateSlideshowIndicators();
+}
+
+// Create slideshow indicator dots
+const indicatorContainer = document.createElement('div');
+indicatorContainer.className = 'slideshow-indicator';
+winterBackgrounds.forEach((_, index) => {
+  const dot = document.createElement('div');
+  dot.className = 'slide-dot';
+  if (index === 0) dot.classList.add('active');
+  dot.onclick = () => goToSlide(index);
+  indicatorContainer.appendChild(dot);
+});
+document.body.appendChild(indicatorContainer);
+
+// Change background every 6 seconds
+slideshowInterval = setInterval(changeWinterBackground, 6000);
+
+// Initial background
+changeWinterBackground();
+
+</script>
+</body>
+</html>
